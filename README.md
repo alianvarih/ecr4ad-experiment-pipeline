@@ -32,4 +32,3 @@ python -m unittest discover -s tests -v
 `visualize.py` reads saved reports and regenerates the requested comparison. `train.py` prefers CUDA and falls back to CPU. Each command accepts `--input-dir`, `--work-dir`, and `--settings`. A settings file can override individual keys from [the defaults](configs/settings.yaml). Local outputs default to `work/results/` and downloaded files to `work/.artifact-cache/`.
 
 The supplied [test presets](configs/tests/) use a blank Kaggle username and disable uploads. To check local training, run the CPU smoke command twice. The first run with a fresh tag saves two updates. The second reads that checkpoint and skips training. Remote inputs require internet and permission to download the dataset.
-# ecr4ad-experiment-pipeline
