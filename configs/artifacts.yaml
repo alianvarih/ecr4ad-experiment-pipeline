@@ -1,0 +1,72 @@
+# ECR4AD Kaggle resources for the current notebook.
+# Checkpoint keys are the internal run IDs used by the notebook.
+# E2a reuses E1. Full ECR4AD also supplies the shared comparison references.
+# Report URLs are derived for parsajahantab using the notebook's naming rules and an empty RUN_TAG.
+# They may require dataset sharing, and publication has not been checked here.
+schema_version: 1
+essentials:
+  conch_weights: https://www.kaggle.com/datasets/parsajahantab/pytorh-model-bin
+  bmad_data: https://www.kaggle.com/datasets/parsajahantab/histopathology-ad
+  compact_project_code: https://www.kaggle.com/datasets/parsajahantab/ali-ecr4ad-compact-code
+  mnist_data: https://www.kaggle.com/datasets/delsinr/mnist-ubyte-gz
+  dinov2_small_register_weights: https://www.kaggle.com/datasets/parsajahantab/dinov2-vits14-reg4-pretrain-pth
+  clip_vit_b16_weights: https://www.kaggle.com/datasets/delsinr/vit-b-16-1-pt
+checkpoints:
+  bmad:
+    e1_dinomaly_8l: https://www.kaggle.com/datasets/kiananvaritech/ecr4ad-bmad-compact-conch-e1-dinomaly-8l
+    e2_middle_8l: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e2-middle-8l
+    no_ecr: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-no-ecr-checkpoint
+    full_ecr: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-training-checkpoint
+    e3_bottleneck_frozen_decoder_trainable: https://www.kaggle.com/datasets/delsinr/ecr4ad-bmad-e3-bf-dt
+    e3_bottleneck_trainable_decoder_frozen: https://www.kaggle.com/datasets/kiananvaritech/ecr4ad-bmad-e3-bt-df
+    e3_both_trainable: https://www.kaggle.com/datasets/amirqeysarbeigi/ecr4ad-bmad-compact-conch-e3-both-trainable
+    e4_dropout_020: https://www.kaggle.com/datasets/amirqeysarbeigi/ecr4ad-bmad-compact-conch-e4-dropout-020
+    e4_combined: https://www.kaggle.com/datasets/kiananvaritech/ecr4ad-bmad-compact-conch-e4-combined
+    e5_early: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e5-early
+    e5_strided: https://www.kaggle.com/datasets/amirqeysarbeigi/ecr4ad-bmad-compact-conch-e5-strided
+    e6_dinov2: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-dinov2-e6-dinov2
+  mnist:
+    mnist_e1: https://www.kaggle.com/datasets/delsinr/ecr4ad-mnist-dinov2-e1
+    mnist_e2_middle: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e2-middle
+    mnist_e2_deep: https://www.kaggle.com/datasets/amirqeysarbeigi/ecr4ad-mnist-dinov2-e2-deep
+    mnist_e2_full: https://www.kaggle.com/datasets/kiananvaritech/ecr4ad-mnist-dinov2-e2-full
+    mnist_e3_bf_dt: https://www.kaggle.com/datasets/delsinr/ecr4ad-mnist-dinov2-e3-bf-dt
+    mnist_e3_bt_df: https://www.kaggle.com/datasets/delsinr/ecr4ad-mnist-dinov2-e3-bt-df
+    mnist_e3_both_trainable: https://www.kaggle.com/datasets/amirqeysarbeigi/ecr4ad-mnist-dinov2-e3-both-trainable
+    mnist_e4_dropout_020: https://www.kaggle.com/datasets/kiananvaritech/ecr4ad-mnist-dinov2-e4-dropout-020
+    mnist_e4_combined: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e4-combined
+    mnist_e5_early: https://www.kaggle.com/datasets/amirqeysarbeigi/ecr4ad-mnist-dinov2-e5-early
+    mnist_e5_strided: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e5-strided
+    mnist_e6_clip: https://www.kaggle.com/datasets/amirqeysarbeigi/ecr4ad-mnist-clip-e6
+legacy_checkpoints:
+  bmad:
+    e1_dinomaly: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e1-dinomaly
+    e2_middle: https://www.kaggle.com/datasets/kiananvaritech/ecr4ad-bmad-compact-conch-e2-middle
+evaluation_results:
+  bmad:
+    e1_dinomaly_8l: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e1-dinomaly-8l-val-test
+    e2_middle_8l: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e2-middle-8l-val-test
+    no_ecr: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-no-ecr-val-test
+    full_ecr: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-training-val-test
+    e3_bottleneck_frozen_decoder_trainable: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-e3-bf-dt-val-test
+    e3_bottleneck_trainable_decoder_frozen: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-e3-bt-df-val-test
+    e3_both_trainable: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e3-94caa88394-val-test
+    e4_dropout_020: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e4-dropout-020-val-test
+    e4_combined: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e4-combined-val-test
+    e5_early: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e5-early-val-test
+    e5_strided: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-conch-e5-strided-val-test
+    e6_dinov2: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-bmad-compact-dinov2-e6-dinov2-val-test
+  mnist:
+    mnist_e1: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e1-val-test
+    mnist_e2_middle: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e2-middle-val-test
+    mnist_e2_deep: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e2-deep-val-test
+    mnist_e2_full: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e2-full-val-test
+    mnist_e3_bf_dt: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e3-bf-dt-val-test
+    mnist_e3_bt_df: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e3-bt-df-val-test
+    mnist_e3_both_trainable: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e3-both-trainable-val-test
+    mnist_e4_dropout_020: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e4-dropout-020-val-test
+    mnist_e4_combined: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e4-combined-val-test
+    mnist_e5_early: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e5-early-val-test
+    mnist_e5_strided: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-dinov2-e5-strided-val-test
+    # Saved results supplied for the completed CLIP E6 run.
+    mnist_e6_clip: https://www.kaggle.com/datasets/parsajahantab/ecr4ad-mnist-clip-e6-val-test

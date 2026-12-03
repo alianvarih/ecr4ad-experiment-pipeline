@@ -1,0 +1,228 @@
+# Each entry describes one run. The top-level key works in both stages.
+# An &anchor names settings for reuse. A line starting with << copies those settings,
+# and fields listed below it change just that experiment.
+
+e1_dinomaly:
+  experiment: E1
+  bmad:
+    id: e1_dinomaly_8l
+    label: Dinomaly-style baseline
+    reuse: E2a baseline
+    reference: original_ecr4ad/configs/conch/conch_bmad_config_ablation1.yaml
+    overrides: {}
+  mnist:
+    id: mnist_e1
+    label: Dinomaly-style baseline
+    reuse: E2a baseline
+    reference: original_ecr4ad/configs/dinov2reg_small/dinov2reg_small_bmad_config_baseline.yaml
+    overrides: {}
+
+e2_middle:
+  experiment: E2b
+  bmad:
+    id: e2_middle_8l
+    label: Remove industrial regularizers
+    reference: original_ecr4ad/configs/conch/conch_bmad_config_ablation2.yaml
+    overrides: {}
+  mnist:
+    id: mnist_e2_middle
+    label: Remove industrial regularizers
+    reference: &e2_middle_yaml original_ecr4ad/configs/dinov2reg_base/dinov2reg_base_bmad_config_ablation1.yaml
+    overrides:
+      backbone: dinov2reg_vit_small_14
+      reference_yaml: *e2_middle_yaml
+
+e2_deep:
+  experiment: E2c
+  bmad:
+    id: no_ecr
+    label: Deep target layers, No-ECR
+    reference: &conch_full_yaml configs/bmad/conch_bmad_config_ecr4ad.yaml
+    overrides:
+      enable_ecr: false
+      bottleneck_dropout: 0.0
+  mnist:
+    id: mnist_e2_deep
+    label: Deep targets
+    reference: &e2_deep_yaml original_ecr4ad/configs/dinov2reg_base/dinov2reg_base_bmad_config_ablation6.yaml
+    overrides:
+      backbone: dinov2reg_vit_small_14
+      reference_yaml: *e2_deep_yaml
+      target_layers: [8, 9, 10, 11]
+
+full_ecr:
+  experiment: E2d/E2e
+  bmad:
+    id: full_ecr
+    label: Full ECR4AD
+    reuse: E3 frozen/frozen, E4 control, E5 deep
+    reference: *conch_full_yaml
+    overrides: &bmad_full_settings
+      enable_ecr: true
+      bottleneck_dropout: 0.0
+  mnist:
+    id: mnist_e2_full
+    label: Add FiLM / Full ECR4AD
+    reference: &dino_full_yaml original_ecr4ad/configs/dinov2reg_base/dinov2reg_base_bmad_config_ablation7.yaml
+    overrides: &mnist_full_settings
+      backbone: dinov2reg_vit_small_14
+      reference_yaml: *dino_full_yaml
+      target_layers: [8, 9, 10, 11]
+      film_placement: both
+      film_trainable: false
+
+e3_bottleneck_frozen_decoder_trainable:
+  experiment: E3
+  bmad:
+    id: e3_bottleneck_frozen_decoder_trainable
+    label: Bottleneck frozen, decoder trainable
+    reference: *conch_full_yaml
+    overrides:
+      <<: *bmad_full_settings
+      film_placement: both
+      film_trainable: false
+      film_bottleneck_trainable: false
+      film_decoder_trainable: true
+  mnist:
+    id: mnist_e3_bf_dt
+    label: Bottleneck frozen, decoder trainable
+    reference: *dino_full_yaml
+    overrides:
+      <<: *mnist_full_settings
+      film_bottleneck_trainable: false
+      film_decoder_trainable: true
+
+e3_bottleneck_trainable_decoder_frozen:
+  experiment: E3
+  bmad:
+    id: e3_bottleneck_trainable_decoder_frozen
+    label: Bottleneck trainable, decoder frozen
+    reference: *conch_full_yaml
+    overrides:
+      <<: *bmad_full_settings
+      film_placement: both
+      film_trainable: false
+      film_bottleneck_trainable: true
+      film_decoder_trainable: false
+  mnist:
+    id: mnist_e3_bt_df
+    label: Bottleneck trainable, decoder frozen
+    reference: *dino_full_yaml
+    overrides:
+      <<: *mnist_full_settings
+      film_bottleneck_trainable: true
+      film_decoder_trainable: false
+
+e3_both_trainable:
+  experiment: E3
+  bmad:
+    id: e3_both_trainable
+    label: Bottleneck and decoder trainable
+    reference: *conch_full_yaml
+    overrides:
+      <<: *bmad_full_settings
+      film_placement: both
+      film_trainable: true
+  mnist:
+    id: mnist_e3_both_trainable
+    label: Bottleneck and decoder trainable
+    reference: *dino_full_yaml
+    overrides:
+      <<: *mnist_full_settings
+      film_bottleneck_trainable: true
+      film_decoder_trainable: true
+
+e4_dropout_020:
+  experiment: E4
+  bmad:
+    id: e4_dropout_020
+    label: Dropout only
+    reference: *conch_full_yaml
+    overrides:
+      <<: *bmad_full_settings
+      bottleneck_dropout: 0.2
+  mnist:
+    id: mnist_e4_dropout_020
+    label: Bottleneck dropout 0.20 only
+    reference: *dino_full_yaml
+    overrides:
+      <<: *mnist_full_settings
+      bottleneck_dropout: 0.2
+
+e4_combined:
+  experiment: E4
+  bmad:
+    id: e4_combined
+    label: Dropout, feature jitter, and linear attention
+    reference: *conch_full_yaml
+    overrides:
+      <<: *bmad_full_settings
+      bottleneck_dropout: 0.2
+      feature_jitter: true
+      attn_method: linear_attn
+  mnist:
+    id: mnist_e4_combined
+    label: Dropout 0.20, feature jitter, and linear attention
+    reference: &e4_combined_yaml original_ecr4ad/configs/dinov2reg_base/dinov2reg_base_bmad_config_ablation5.yaml
+    overrides:
+      <<: *mnist_full_settings
+      reference_yaml: *e4_combined_yaml
+      bottleneck_dropout: 0.2
+      feature_jitter: true
+      attn_method: linear_attn
+
+e5_early:
+  experiment: E5
+  bmad:
+    id: e5_early
+    label: Early layers
+    reference: *conch_full_yaml
+    overrides:
+      <<: *bmad_full_settings
+      target_layers: [0, 1, 2, 3]
+  mnist:
+    id: mnist_e5_early
+    label: Early blocks 1–4
+    reference: *dino_full_yaml
+    overrides:
+      <<: *mnist_full_settings
+      target_layers: [0, 1, 2, 3]
+
+e5_strided:
+  experiment: E5
+  bmad:
+    id: e5_strided
+    label: Strided layers
+    reference: *conch_full_yaml
+    overrides:
+      <<: *bmad_full_settings
+      target_layers: [2, 5, 8, 11]
+  mnist:
+    id: mnist_e5_strided
+    label: Strided blocks 3, 6, 9, 12
+    reference: *dino_full_yaml
+    overrides:
+      <<: *mnist_full_settings
+      target_layers: [2, 5, 8, 11]
+
+e6_dinov2:
+  experiment: E6
+  bmad:
+    id: e6_dinov2
+    label: Frozen DINOv2 Small with registers
+    reference: *conch_full_yaml
+    overrides:
+      <<: *bmad_full_settings
+      backbone: dinov2reg_vit_small_14
+
+e6_clip:
+  experiment: E6
+  mnist:
+    id: mnist_e6_clip
+    label: Frozen OpenAI CLIP ViT-B/16
+    reference: *dino_full_yaml
+    overrides:
+      <<: *mnist_full_settings
+      backbone: clip_vit_b16
+      film_condition: projected_global_image_embedding
+      pretrained_weights: openai/ViT-B-16.pt

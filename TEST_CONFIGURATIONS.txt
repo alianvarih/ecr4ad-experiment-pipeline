@@ -1,0 +1,216 @@
+ECR4AD notebook tests
+
+Use ecr4ad-experiment-pipeline.ipynb and the project files from the same ZIP. Replace the first settings
+cell with ONE block below. Rerun cells from the beginning through the indicated
+section. The account setting is intentionally blank. Keep PROJECT_INPUT
+set to your actual attached folder or ZIP path if automatic detection needs it.
+
+All blocks disable checkpoint uploads and evaluation uploads. You can use attached
+inputs without a Kaggle token. A live download needs internet and access to that
+dataset. Attach the files locally if Kaggle requires credentials for the download.
+No test publishes or deletes anything. Test 8 deliberately starts a full training
+job. The two-update test is the shorter way to check that training works on CPU.
+
+Terminal alternative
+Extract the project and open a terminal in the folder containing train.py.
+Install dependencies once with: python -m pip install -r requirements.txt
+For each test below, use either the terminal command OR the notebook settings.
+Each terminal command loads a supplied YAML file with uploads off and a blank
+account name. Run test 3 in the same environment and working directory as test 2.
+For offline unit tests: python -m unittest discover -s tests -v
+
+1. Fetch an existing checkpoint (MNIST E1)
+Run through Section 5. Expect a compatible checkpoint path and saved iteration.
+A completed default MNIST E1 shows 25,770/25,770. No training or scoring.
+An already cached checkpoint can be reused without a second download.
+
+Terminal command
+python train.py --inspect --settings configs/tests/fetch_checkpoint.yaml
+
+Notebook settings
+STAGE = 2
+PIPELINE_EXPERIMENT = 'E1'
+ACTION = 'checkpoint'
+EVAL_MODE = 'reuse_only'
+SMOKE_TEST = False
+RUN_TAG = ''
+KAGGLE_USERNAME = ''
+AUTO_BACKUP = False
+PUBLISH_EVAL_RESULTS = False
+PROJECT_INPUT = ''
+TRAIN_DEVICE = 'auto'
+FETCH_CHECKPOINTS = True
+
+2. Train from scratch on CPU (two-update smoke test)
+Run through Section 5. For a brand-new run, use a tag you have never used.
+Expect 0/2, CPU training, then a local checkpoint at 2/2. Validation still
+processes real images, so even two updates can take time on CPU.
+
+Terminal command
+python train.py --settings configs/tests/cpu_smoke.yaml
+
+Notebook settings
+STAGE = 2
+PIPELINE_EXPERIMENT = 'E1'
+ACTION = 'train'
+EVAL_MODE = 'reuse_only'
+SMOKE_TEST = True
+RUN_TAG = 'cpu_check_01'
+KAGGLE_USERNAME = ''
+AUTO_BACKUP = False
+PUBLISH_EVAL_RESULTS = False
+PROJECT_INPUT = ''
+TRAIN_DEVICE = 'cpu'
+FETCH_CHECKPOINTS = False
+
+3. Confirm a completed model skips training
+After test 2, use exactly its tag and working directory. Run through Section 5.
+Expect 2/2 and the completion message without another optimizer update.
+
+Terminal command
+python train.py --settings configs/tests/cpu_smoke.yaml
+
+Notebook settings
+STAGE = 2
+PIPELINE_EXPERIMENT = 'E1'
+ACTION = 'train'
+EVAL_MODE = 'reuse_only'
+SMOKE_TEST = True
+RUN_TAG = 'cpu_check_01'
+KAGGLE_USERNAME = ''
+AUTO_BACKUP = False
+PUBLISH_EVAL_RESULTS = False
+PROJECT_INPUT = ''
+TRAIN_DEVICE = 'cpu'
+FETCH_CHECKPOINTS = False
+
+4. Evaluate a completed checkpoint from scratch
+Run through Section 6. Expect fresh calibration and scores for 10,000 test
+images. A saved report cannot satisfy fresh mode. Evaluation automatically
+uses CPU when CUDA is unavailable. A GPU is recommended.
+
+Terminal command
+python eval.py --settings configs/tests/fresh_evaluation.yaml
+
+Notebook settings
+STAGE = 2
+PIPELINE_EXPERIMENT = 'E1'
+ACTION = 'checkpoint'
+EVAL_MODE = 'fresh'
+SMOKE_TEST = False
+RUN_TAG = ''
+KAGGLE_USERNAME = ''
+AUTO_BACKUP = False
+PUBLISH_EVAL_RESULTS = False
+PROJECT_INPUT = ''
+TRAIN_DEVICE = 'auto'
+FETCH_CHECKPOINTS = False
+
+5. Reuse stored results for a multi-model comparison
+Run through Section 6. Expect four saved reports, including E1 as E2a, and
+the comparison. Unavailable reports are identified without starting inference.
+
+Terminal command
+python visualize.py --settings configs/tests/reuse_mnist.yaml
+
+Notebook settings
+STAGE = 2
+PIPELINE_EXPERIMENT = 'E2'
+ACTION = 'checkpoint'
+EVAL_MODE = 'reuse_only'
+SMOKE_TEST = False
+RUN_TAG = ''
+KAGGLE_USERNAME = ''
+AUTO_BACKUP = False
+PUBLISH_EVAL_RESULTS = False
+PROJECT_INPUT = ''
+TRAIN_DEVICE = 'auto'
+FETCH_CHECKPOINTS = False
+
+6. Test BMAD report reuse
+Run through Section 6. Expect deep, early and strided models in the BMAD comparison.
+
+Terminal command
+python visualize.py --settings configs/tests/reuse_bmad.yaml
+
+Notebook settings
+STAGE = 1
+PIPELINE_EXPERIMENT = 'E5'
+ACTION = 'checkpoint'
+EVAL_MODE = 'reuse_only'
+SMOKE_TEST = False
+RUN_TAG = ''
+KAGGLE_USERNAME = ''
+AUTO_BACKUP = False
+PUBLISH_EVAL_RESULTS = False
+PROJECT_INPUT = ''
+TRAIN_DEVICE = 'auto'
+FETCH_CHECKPOINTS = False
+
+7. Try saved results first and score missing results
+Run through Section 6. Available compatible reports are reused. A missing
+report requires a completed checkpoint for fresh evaluation. This compares
+DINOv2 and CLIP. Fresh CLIP scoring can be especially slow on CPU.
+
+Terminal command
+python eval.py --settings configs/tests/reuse_or_run.yaml
+
+Notebook settings
+STAGE = 2
+PIPELINE_EXPERIMENT = 'E6'
+ACTION = 'checkpoint'
+EVAL_MODE = 'reuse_or_run'
+SMOKE_TEST = False
+RUN_TAG = ''
+KAGGLE_USERNAME = ''
+AUTO_BACKUP = False
+PUBLISH_EVAL_RESULTS = False
+PROJECT_INPUT = ''
+TRAIN_DEVICE = 'auto'
+FETCH_CHECKPOINTS = False
+
+8. Full scratch training and interruption/resume
+Use a new tag and run through Section 5. Expect 0/25,770 on the first run.
+After the first epoch checkpoint appears, interrupt Section 5. Keep the
+working directory and run the same block and Sections 2–5 again. Expect a
+positive recovered iteration. Backups are off, so losing the session disk
+also loses its local progress. Use CUDA if possible.
+
+Terminal command
+python train.py --settings configs/tests/resume_training.yaml
+
+Notebook settings
+STAGE = 2
+PIPELINE_EXPERIMENT = 'E1'
+ACTION = 'train'
+EVAL_MODE = 'reuse_only'
+SMOKE_TEST = False
+RUN_TAG = 'resume_check_01'
+KAGGLE_USERNAME = ''
+AUTO_BACKUP = False
+PUBLISH_EVAL_RESULTS = False
+PROJECT_INPUT = ''
+TRAIN_DEVICE = 'auto'
+FETCH_CHECKPOINTS = False
+
+9. Missing saved-report test
+Choose an unused tag and run through Section 6. Expect a missing-report
+message. There should be no fresh inference or training.
+
+Terminal command
+python visualize.py --settings configs/tests/missing_report.yaml
+
+Notebook settings
+STAGE = 2
+PIPELINE_EXPERIMENT = 'E1'
+ACTION = 'checkpoint'
+EVAL_MODE = 'reuse_only'
+SMOKE_TEST = False
+RUN_TAG = 'missing_report_01'
+KAGGLE_USERNAME = ''
+AUTO_BACKUP = False
+PUBLISH_EVAL_RESULTS = False
+PROJECT_INPUT = ''
+TRAIN_DEVICE = 'auto'
+FETCH_CHECKPOINTS = False
+

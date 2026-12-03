@@ -1,0 +1,11 @@
+stage: 2
+pipeline_experiment: E1
+action: checkpoint
+eval_mode: reuse_only
+smoke_test: false
+run_tag: ''
+kaggle_username: ''
+auto_backup: false
+publish_eval_results: false
+train_device: auto
+fetch_checkpoints: true
